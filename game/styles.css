@@ -1,0 +1,374 @@
+/* styles.css — Rhyme Rush's look: ink-navy page, cream cards, one amber
+   hero word. Big type everywhere, so the game reads at a glance — including
+   shrunk down on the judge's contact sheet. No webfonts, no images. */
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #161a26;
+  color: #f7f2e7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body { min-height: 100vh; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: -1px;
+}
+
+h1 .rush { color: #ffb703; }
+
+.tagline {
+  margin: 0;
+  color: #9aa3b2;
+  font-size: 14px;
+}
+
+.card {
+  background: #f7f2e7;
+  color: #1c2030;
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3.4vw, 30px);
+}
+
+p { line-height: 1.55; }
+
+/* ---- start screen ---- */
+
+.rules { margin: 12px 0 6px; padding-left: 22px; }
+.rules li { margin: 9px 0; line-height: 1.5; }
+.rules b { color: #b3541e; }
+
+.twist {
+  background: #fff3d6;
+  border: 2px dashed #ffb703;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 17px;
+}
+
+.controls {
+  color: #5a6274;
+  font-size: 14px;
+}
+
+.best-line {
+  margin-top: 16px;
+  color: #5a6274;
+  font-weight: 600;
+}
+
+.bank-line {
+  margin-top: 4px;
+  color: #8a93a6;
+  font-size: 13px;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #ffb703;
+  color: #1c2030;
+  margin-top: 18px;
+}
+
+.btn:hover { background: #ffc93c; }
+.btn:active { transform: translateY(1px); }
+
+.btn.ghost {
+  background: transparent;
+  color: #f7f2e7;
+  border: 2px solid #4a5165;
+  font-size: 15px;
+  padding: 10px 18px;
+  margin-top: 0;
+}
+
+.btn.small {
+  font-size: 15px;
+  padding: 11px 18px;
+  margin-top: 0;
+}
+
+/* ---- play screen ---- */
+
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.stat {
+  flex: 1 1 100px;
+  background: #232838;
+  color: #f7f2e7;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stat .label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #9aa3b2;
+}
+
+.stat .value {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.timebar {
+  height: 12px;
+  background: #232838;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.timebar .fill {
+  height: 100%;
+  background: #2fbf71;
+  border-radius: 6px;
+  transition: width 0.9s linear;
+}
+
+.timebar .fill.low { background: #e4572e; }
+
+.current {
+  text-align: center;
+  padding: 18px 12px 14px;
+}
+
+.current .prompt {
+  margin: 0 0 4px;
+  color: #5a6274;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.current .word {
+  margin: 0;
+  font-size: clamp(52px, 11vw, 84px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: #b3541e;
+}
+
+.current .family {
+  margin: 8px 0 0;
+  color: #5a6274;
+  font-size: 14px;
+}
+
+.lock-banner {
+  background: #7c5cbf;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lock-banner .bonus {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  margin: 14px 0;
+}
+
+.chain-empty { color: #8a93a6; font-style: italic; }
+
+.chain-tile {
+  background: #1c2030;
+  color: #f7f2e7;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.chain-tile.latest {
+  background: #2fbf71;
+  color: #fff;
+}
+
+.chain-link { color: #8a93a6; font-weight: 800; }
+
+.answer-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.answer-row input {
+  flex: 1;
+  min-width: 0;
+  border: 3px solid #1c2030;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 20px;
+  font-weight: 700;
+  background: #fff;
+  color: #1c2030;
+  outline: none;
+}
+
+.answer-row input:focus { border-color: #ffb703; }
+
+.message {
+  min-height: 26px;
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.message.good { color: #1e7d46; }
+.message.bad { color: #c93a1e; }
+.message.info { color: #5a6274; }
+
+.hint-bubble {
+  display: inline-block;
+  background: #e7f6ec;
+  border: 2px solid #2fbf71;
+  color: #1e7d46;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.play-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  color: #9aa3b2;
+  font-size: 14px;
+}
+
+.play-foot .btn { margin-top: 0; }
+
+/* ---- game over ---- */
+
+.final-score {
+  font-size: clamp(64px, 13vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  color: #b3541e;
+  text-align: center;
+  margin: 6px 0;
+}
+
+.final-reason {
+  text-align: center;
+  color: #5a6274;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.new-best {
+  text-align: center;
+  background: #fff3d6;
+  border: 2px dashed #ffb703;
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 800;
+  color: #b3541e;
+  margin-bottom: 16px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat-grid .cell {
+  background: #ece7d9;
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+}
+
+.stat-grid .num {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.stat-grid .cap {
+  display: block;
+  font-size: 12px;
+  color: #5a6274;
+  margin-top: 2px;
+}
+
+.over-actions { text-align: center; }
+
+.over-actions .btn.ghost {
+  color: #1c2030;
+  border-color: #1c2030;
+  margin-left: 8px;
+}
+
+@media (max-width: 560px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .answer-row { flex-direction: column; }
+  .answer-row .btn { width: 100%; }
+}

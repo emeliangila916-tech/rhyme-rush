@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhyme Rush — a rhyme-chain word game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ffb703'/%3E%3Ctext x='8' y='12' font-size='11' font-weight='bold' text-anchor='middle' fill='%23161a26'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>RHYME <span class="rush">RUSH</span></h1>
+    <p class="tagline">a rhyme-chain word game</p>
+  </header>
+
+  <!-- Start screen: title, rules, controls, the twist -->
+  <section id="screen-start" class="card">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li>We show you a word — say <b>LIGHT</b>. Type any word that <b>rhymes</b> with it: NIGHT, BRIGHT, KITE…</li>
+      <li>Every rhyme extends your <b>chain</b> and scores points. Longer chain, bigger points. A correct rhyme also adds <b>3 seconds</b> to the clock.</li>
+      <li>A wrong rhyme costs a <b>strike</b> and 5 seconds. <b>Three strikes</b> — or an empty clock — ends the round.</li>
+      <li>Use every word of a rhyme family for a <b>+50 bonus</b>, and a fresh family begins.</li>
+    </ol>
+    <p class="twist">🔒 <b>The twist — Letter Lock:</b> every 5th link, the next rhyme must also start with a shown letter. Break the lock for a <b>+30 bonus</b>.</p>
+    <p class="controls">Controls: type your rhyme, press <b>Enter</b> (or the Rhyme! button). <b>H</b> is not a shortcut — click Hint for a word, it costs 10 points. Stuck? The game tells you how many rhymes are left in the family.</p>
+    <p class="best-line" id="best-start"></p>
+    <p class="bank-line" id="bank-line"></p>
+    <button id="play-btn" class="btn">▶ Start rhyming</button>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="card" hidden>
+    <div class="stats">
+      <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">Chain</span><span class="value" id="chain-count">0</span></div>
+      <div class="stat"><span class="label">Time</span><span class="value" id="time-left">75s</span></div>
+      <div class="stat"><span class="label">Strikes</span><span class="value" id="strikes">···</span></div>
+    </div>
+    <div class="timebar"><div class="fill" id="time-fill" style="width: 83%"></div></div>
+
+    <div class="current">
+      <p class="prompt">Rhyme with</p>
+      <p class="word" id="current-word">LIGHT</p>
+      <p class="family" id="family-label"></p>
+    </div>
+
+    <div class="lock-banner" id="lock-banner" hidden>
+      🔒 LETTER LOCK — next rhyme must start with <span id="lock-letter">B</span>
+      <span class="bonus" id="lock-bonus"></span>
+    </div>
+
+    <div class="chain" id="chain"></div>
+
+    <div class="answer-row">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Type a rhyme…" aria-label="Type a word that rhymes">
+      <button id="submit-btn" class="btn small">Rhyme!</button>
+      <button id="hint-btn" class="btn small ghost" style="color:#1c2030;border-color:#1c2030">Hint −10</button>
+    </div>
+
+    <p class="message" id="message"></p>
+    <span class="hint-bubble" id="hint-bubble" hidden></span>
+
+    <div class="play-foot">
+      <span id="rhymes-left"></span>
+      <button id="mute-btn" class="btn ghost" style="color:#1c2030;border-color:#1c2030">🔊 Sound on</button>
+    </div>
+  </section>
+
+  <!-- Game over screen -->
+  <section id="screen-over" class="card" hidden>
+    <h2 style="text-align:center">Round over</h2>
+    <p class="final-score" id="final-score">0</p>
+    <p class="final-reason" id="final-reason"></p>
+    <p class="new-best" id="new-best" hidden>★ New best score! ★</p>
+    <div class="stat-grid">
+      <div class="cell"><span class="num" id="stat-chain">0</span><span class="cap">Longest chain</span></div>
+      <div class="cell"><span class="num" id="stat-words">0</span><span class="cap">Rhymes found</span></div>
+      <div class="cell"><span class="num" id="stat-accuracy">—</span><span class="cap">Accuracy</span></div>
+      <div class="cell"><span class="num" id="stat-families">0</span><span class="cap">Families cleared</span></div>
+    </div>
+    <p class="best-line" id="best-over" style="text-align:center"></p>
+    <div class="over-actions">
+      <button id="again-btn" class="btn">↻ Play again</button>
+      <button id="quit-btn" class="btn ghost">How to play</button>
+    </div>
+  </section>
+</div>
+
+<script src="./src/words.js"></script>
+<script src="./src/rules.js"></script>
+<script src="./src/game.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/sound.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
